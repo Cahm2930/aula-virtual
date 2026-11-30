@@ -146,11 +146,14 @@ export class EscritorioComponent {
   }
 
   alternarMenu(): void {
+    //this.mobileMenuOpen.update = signal(true);
+    this.mobileMenuOpen.update((abierto) => !abierto);
+    /*
     if (this.isMobile()) {
       this.mobileMenuOpen.update((abierto) => !abierto);
     } else {
       this.collapsed.update((valor) => !valor);
-    }
+    }  */
   }
 
   ListarMenu() {
