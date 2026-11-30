@@ -97,7 +97,7 @@ export class EscritorioComponent {
 
   private breakpointObserver = inject(BreakpointObserver);
   isMobile = signal(this.breakpointObserver.isMatched('(max-width: 767px)'));
-  mobileMenuOpen = signal(false);
+  mobileMenuOpen = signal(true);
 
   getAlturaCalculada(): string {
     return `calc(100% - ${this.altoDescontado()})`;
@@ -130,7 +130,7 @@ export class EscritorioComponent {
       roles: [''],
       buscarMenu: [],
     });
-
+    /*
     this.breakpointObserver
       .observe(['(max-width: 767px)'])
       .subscribe((result) => {
@@ -139,7 +139,7 @@ export class EscritorioComponent {
         if (!result.matches) {
           this.mobileMenuOpen.set(false);
         }
-      });
+      });  */
     this.accesoMantenedor = localStorage.getItem('usuario') || '{}';
     this.cargarMenu();
     this.router.navigate(['dashboard']);
