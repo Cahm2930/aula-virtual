@@ -1,17 +1,14 @@
 <mat-sidenav-container   style="display: flex;flex-direction: column;top: 0; bottom: 0;left: 0;right: 0;flex: 1;height: 100%;background-color:transparent;"
 >
 
-<!--  [mode]="isMobile() ? 'over' : 'side'"
-  [opened]="isMobile() ? mobileMenuOpen() : true"
- (openedChange)="sincronizarMenu($event)" 
- [style.width]="isMobile() ? '290px' : sidenavWidth()"
- [style.width]="sidenavWidth()" 
- -->
+
 <mat-sidenav
- 
-   [opened]="isMobile() ? mobileMenuOpen() : true"
+  [mode]="isMobile() ? 'over' : 'side'"
+  [opened]="isMobile() ? mobileMenuOpen() : true"
+ (openedChange)="sincronizarMenu($event)"
+  [style.width]="isMobile() ? '290px' : sidenavWidth()"
   class="sidenav-responsive">
-    <div  style="   height: 100%; flex: 1;border-radius: 18px;padding: 11px;border: 2px;">
+    <div [style.width]="sidenavWidth()"  style="   height: 100%; flex: 1;border-radius: 18px;padding: 11px;border: 2px;">
       <span style="display: flex; justify-content: center">
         <img [src]="logoImage()" [style.width]="logoWidth()" style="transition: all 600ms ease-in-out; margin: 20px 12px 8px 12px"/>
       </span>
