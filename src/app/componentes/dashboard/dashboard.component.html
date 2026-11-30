@@ -9,9 +9,9 @@
       <div class="encabezado">
 
         <div class="bienvenida">
-          <div class="LeonHeadBold titulo-gradiente">
-            Hola, Carlos
-          </div>
+         <div class="LeonHeadBold titulo-gradiente">
+          Hola, {{ (nombreUsuario || '') | titlecase }}
+        </div>
 
           <div class="texto_fino subtitulo">
             Bienvenido a la nueva plataforma de Aula Virtual
@@ -126,11 +126,10 @@
               <span>Promedio semanal</span>
               <strong>4 h</strong>
             </div>
-
           </div>
         </div>
 
-        <!-- VISITAS -->
+         <!-- VISITAS -->
         <div class="col-12 col-md-6 col-lg-4">
           <div class="estadistica">
 
@@ -141,7 +140,6 @@
               </div>
               <span class="valor">420</span>
             </div>
-
             <div class="fila">
               <span>Último acceso</span>
               <strong>Hoy</strong>
@@ -151,12 +149,9 @@
               <span>Tiempo total</span>
               <strong>65 h</strong>
             </div>
-
           </div>
         </div>
-
       </div>
-
     </div>
   </div>
 </div>

@@ -1,14 +1,17 @@
 <mat-sidenav-container   style="display: flex;flex-direction: column;top: 0; bottom: 0;left: 0;right: 0;flex: 1;height: 100%;background-color:transparent;"
 >
 
-
-<mat-sidenav
-  [mode]="isMobile() ? 'over' : 'side'"
+<!--  [mode]="isMobile() ? 'over' : 'side'"
   [opened]="isMobile() ? mobileMenuOpen() : true"
- (openedChange)="sincronizarMenu($event)"
-  [style.width]="isMobile() ? '290px' : sidenavWidth()"
+ (openedChange)="sincronizarMenu($event)" 
+ [style.width]="isMobile() ? '290px' : sidenavWidth()"
+ [style.width]="sidenavWidth()" 
+ -->
+<mat-sidenav
+ 
+   [opened]="isMobile() ? mobileMenuOpen() : true"
   class="sidenav-responsive">
-    <div [style.width]="sidenavWidth()"  style="   height: 100%; flex: 1;border-radius: 18px;padding: 11px;border: 2px;">
+    <div  style="   height: 100%; flex: 1;border-radius: 18px;padding: 11px;border: 2px;">
       <span style="display: flex; justify-content: center">
         <img [src]="logoImage()" [style.width]="logoWidth()" style="transition: all 600ms ease-in-out; margin: 20px 12px 8px 12px"/>
       </span>
@@ -21,7 +24,13 @@
       </div>
       <div style="height: 15px"></div>
       <mat-nav-list [style.height]="getAlturaCalculada()" style="overflow-y: auto; user-select: none" class="no-scrollbar">
-        <a mat-list-item class="menu-item" routerLinkActive="selected-menu-item" [routerLink]="'dashboard'" [routerLinkActiveOptions]="{ exact: true }" (click)="cerrarMenuMovil()" >
+        <a  *ngIf="accesoMantenedor!='1'"   mat-list-item class="menu-item" routerLinkActive="selected-menu-item" [routerLink]="'dashboard'" [routerLinkActiveOptions]="{ exact: true }" (click)="cerrarMenuMovil()" >
+          <i class="bi bi-house icono" style="font-size: 22px;color: white;" matListItemIcon  ></i>
+          <div class="item-content mt-2"  >
+            <span class="item-label" style="color: rgb(87, 86, 86); font-size: 16px; color: white;" >Inicio</span>
+          </div>
+        </a>
+        <a *ngIf="accesoMantenedor=='1'"   mat-list-item class="menu-item" routerLinkActive="selected-menu-item" [routerLink]="'invitado'" [routerLinkActiveOptions]="{ exact: true }" (click)="cerrarMenuMovil()" >
           <i class="bi bi-house icono" style="font-size: 22px;color: white;" matListItemIcon  ></i>
           <div class="item-content mt-2"  >
             <span class="item-label" style="color: rgb(87, 86, 86); font-size: 16px; color: white;" >Inicio</span>
@@ -43,7 +52,7 @@
         </a>
 
         <div style="height: 8px;"></div>
-        <a mat-list-item class="menu-item" routerLinkActive="selected-menu-item" [routerLink]="'mantenedor'" [routerLinkActiveOptions]="{ exact: true }" (click)="cerrarMenuMovil()" >
+        <a *ngIf="accesoMantenedor!='1'"  mat-list-item class="menu-item" routerLinkActive="selected-menu-item" [routerLink]="'mantenedor'" [routerLinkActiveOptions]="{ exact: true }" (click)="cerrarMenuMovil()" >
           <i class="bi bi-tools  icono" style="font-size: 22px; " matListItemIcon  ></i>
           <div class="item-content mt-2"  >
             <span class="item-label" style="color: rgb(87, 86, 86); font-size: 16px; color: white;" >Mantenimiento</span>

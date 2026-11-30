@@ -92,6 +92,8 @@ export class EscritorioComponent {
   correo = 'carlitos29_30@hotmail.com';
   TypeRoles: any;
   changeRole: any;
+  c: any;
+  accesoMantenedor = '';
 
   private breakpointObserver = inject(BreakpointObserver);
   isMobile = signal(this.breakpointObserver.isMatched('(max-width: 767px)'));
@@ -138,7 +140,7 @@ export class EscritorioComponent {
           this.mobileMenuOpen.set(false);
         }
       });
-
+    this.accesoMantenedor = localStorage.getItem('usuario') || '{}';
     this.cargarMenu();
     this.router.navigate(['dashboard']);
   }

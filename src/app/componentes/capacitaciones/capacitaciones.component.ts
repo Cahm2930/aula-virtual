@@ -152,13 +152,15 @@ export class CapacitacionesComponent {
   form!: FormGroup;
   videoModal = false;
   videoUrl!: SafeResourceUrl;
+  
 
   constructor(
     private recursoService: RecursosService,
     private sanitizer: DomSanitizer,
     private fb: FormBuilder,
     private capacitacionService: CapacitacionService,
-  ) {
+             ) 
+  {
     this.form = this.fb.group({
       buscar: [''],
       buscarMenu: [],
@@ -174,23 +176,21 @@ export class CapacitacionesComponent {
           icono: 'bi bi-book', //item.icono,
           color: this.obtenerColorAleatorio(), //item.color,
           lecciones: item.lecciones,
-
           fecha: item.fechaCreacion,
           colorBadge: item.colorBadge,
           colorTextoBadge: item.colorTextoBadge,
         };
-
         this.cursos.push(curso);
       });
-
-      console.log(data);
+      
       this.totalCursos = this.cursos.length;
       this.totalPaginas = Math.ceil(this.totalCursos / this.registrosPorPagina);
+     
     });
   }
 
   mostrar_pdf(pdf: any): void {
-    // Abrir la ventana inmediatamente por el clic del usuario
+
     const ventana = window.open('about:blank', '_blank');
 
     if (!ventana) {
@@ -199,42 +199,43 @@ export class CapacitacionesComponent {
     }
 
     ventana.document.write(`
-    <html>
-      <head><title>Cargando documento...</title></head>
-      <body style="font-family: Arial; text-align: center; padding: 40px;">
-        Cargando documento...
-      </body>
-    </html>
-  `);
+        <html>
+          <head><title>Cargando documento...</title></head>
+          <body style="font-family: Arial; text-align: center; padding: 40px;">
+            Cargando documento...
+          </body>
+        </html>
+      `);
 
     this.recursoService.obtenerPdf(pdf.recursoDigitalId).subscribe({
-      next: (data: Blob) => {
-        if (!data || data.size === 0) {
+      next: (data: Blob) => 
+      {
+        if (!data || data.size === 0) 
+        {
           ventana.close();
           console.error('El archivo PDF está vacío');
           return;
         }
 
         // Asegurar el tipo MIME del documento
-        const archivoPdf = new Blob([data], {
-          type: 'application/pdf',
+          const archivoPdf = new Blob([data], {
+          type: 'application/pdf',        
         });
 
         const url = URL.createObjectURL(archivoPdf);
-
         // Cargar el PDF en la ventana que ya se abrió
-        ventana.location.href = url;
-      },
+        ventana.location.href = url;  
 
-      error: (error) => {
-        ventana.close();
-        console.error('Error al abrir el PDF:', error);
       },
+      error: (error) => 
+        {       
+          ventana.close();
+          console.error('Error al abrir el PDF:', error);
+        },
     });
   }
 
   /*
-
   mostrar_pdf(pdf: any) {
     console.log(pdf);
 
