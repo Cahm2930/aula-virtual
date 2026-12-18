@@ -17,9 +17,11 @@
       
       <div style="display: flex; justify-content: center; align-items: center ">
         <div [style.width]="lineaWidth2()" class="line2"></div>
-
+        <div style="width: 200px;"></div> 
       </div>
-      <div style="height: 15px"></div>
+
+     
+
       <mat-nav-list [style.height]="getAlturaCalculada()" style="overflow-y: auto; user-select: none" class="no-scrollbar">
         <a  *ngIf="accesoMantenedor!='1'"   mat-list-item class="menu-item" routerLinkActive="selected-menu-item" [routerLink]="'dashboard'" [routerLinkActiveOptions]="{ exact: true }" (click)="cerrarMenuMovil()" >
           <i class="bi bi-house icono" style="font-size: 22px;color: white;" matListItemIcon  ></i>
@@ -35,10 +37,10 @@
         </a>
          <div style="height: 8px;"></div>
         <a mat-list-item class="menu-item" routerLinkActive="selected-menu-item" [routerLink]="'cursos'" [routerLinkActiveOptions]="{ exact: true }" (click)="cerrarMenuMovil()">
-          <i class="bi bi-journal-bookmark icono" style="font-size: 22px; " matListItemIcon  ></i>
-          <div class="item-content mt-2" >
-            <span class="item-label" style="color: rgb(87, 86, 86); font-size: 16px; color: white;" >Cursos</span>
-          </div>
+            <i class="bi bi-journal-bookmark icono" style="font-size: 22px; " matListItemIcon  ></i>
+            <div class="item-content mt-2" >
+              <span class="item-label" style="color: rgb(87, 86, 86); font-size: 16px; color: white;" >Cursos</span>
+            </div>
         </a>
 
         <a mat-list-item class="menu-item" routerLinkActive="selected-menu-item" [routerLink]="'capacitaciones'" [routerLinkActiveOptions]="{ exact: true }"  (click)="cerrarMenuMovil()">

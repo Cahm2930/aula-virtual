@@ -140,6 +140,7 @@ export class EscritorioComponent {
           this.mobileMenuOpen.set(false);
         }
       });
+
     this.accesoMantenedor = localStorage.getItem('usuario') || '{}';
     this.cargarMenu();
     this.router.navigate(['dashboard']);

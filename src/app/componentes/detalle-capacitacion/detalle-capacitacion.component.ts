@@ -87,6 +87,8 @@ export class DetalleCapacitacionComponent {
   capacitacionDTO: any | null = null;
   modo: string = '';
 
+  leccionesEliminadas: number[] = [];
+
   constructor(
     private fb: FormBuilder,
     private dialog: MatDialog,
@@ -108,7 +110,7 @@ export class DetalleCapacitacionComponent {
     this.modo = datos.modo ?? '';
 
     if (this.capacitacionDTO != null) {
-      console.log('imprimiendo', this.capacitacionDTO.lecciones);
+      console.log('imprimiendo', this.capacitacionDTO);
 
       this.form
         .get('nombreCapacitacion')
@@ -143,6 +145,32 @@ export class DetalleCapacitacionComponent {
     }
   }
 
+  eliminarLeccion(index: any) {
+    const leccion = this.listaLeccionesAux[index];
+
+    // Si ya existe en BD, guardar su ID
+    if (leccion.id != null) {
+      this.leccionesEliminadas.push(leccion.id);
+    }
+
+    /*
+    // Eliminar de la tabla
+    this.listaLeccionesAux.splice(index, 1);
+
+    // Actualizar referencia del arreglo
+    this.listaLeccionesAux = [...this.listaLeccionesAux];
+
+    */
+
+    this.listaLeccionesAux = this.listaLeccionesAux.filter(
+      (_, i) => i !== index,
+    );
+  }
+
+  cancelar() {
+    this.router.navigate(['escritorio', 'mantenedor']);
+  }
+
   guardarCapacitacion2() {
     const capacitacionDTO = new CapacitacionDTO();
     capacitacionDTO.descripcion = this.form.value.descripcionCapacitacion;
@@ -154,21 +182,21 @@ export class DetalleCapacitacionComponent {
     const formData = new FormData();
     // Datos de la capacitación
     const capacitacion = {
+      id: this.capacitacionDTO.id,
       titulo: this.form.value.nombreCapacitacion,
       descripcion: this.form.value.descripcionCapacitacion,
-
       listaLecciones: this.listaLeccionesAux.map((leccion: any) => ({
         pregunta: leccion.pregunta,
-
         alternativas: leccion.alternativas.map((alt: any) => ({
           texto: alt.texto,
         })),
-
         documentos: leccion.documentos.map((doc: any, index: number) => ({
           nombre: doc.nombre,
           archivoKey: `archivo_${this.listaLeccionesAux.indexOf(leccion)}_${index}`,
         })),
       })),
+
+      listaLeccionesEliminadas: this.leccionesEliminadas,
     };
 
     //Agregar JSON
@@ -208,9 +236,7 @@ export class DetalleCapacitacionComponent {
     });
   }
 
-  /*
-
-      this.capacitacionService.guardar(formData).subscribe({
+  /*  this.capacitacionService.guardar(formData).subscribe({
         next: (respuesta) => {
           console.log('Capacitación guardada', respuesta);
         },
@@ -218,8 +244,7 @@ export class DetalleCapacitacionComponent {
           console.error(error);
         }
       });
-
-    */
+  */
 
   seleccionarArchivo(event: Event): void {
     const input = event.target as HTMLInputElement;
@@ -234,6 +259,7 @@ export class DetalleCapacitacionComponent {
       disableClose: true,
       autoFocus: true,
     });
+
     dialogRef.afterClosed().subscribe((datos) => {
       if (datos) {
         // this.listaLeccionesAux.push(datos);

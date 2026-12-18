@@ -4,4 +4,5 @@ export class CapacitacionDTO {
   titulo!: string;
   descripcion!: string;
   listaLecciones: any;
+  listaLeccionesEliminadas: any;
 }

@@ -9,7 +9,7 @@ import { Observable } from 'rxjs';
 })
 export class LoginService {
   private http = inject(HttpClient);
-  private url = `${environment.baseUrl}api/usuarios`;
+  private url = `${environment.baseUrl}/usuarios`;
 
   constructor() {}
 

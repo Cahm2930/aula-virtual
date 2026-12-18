@@ -48,11 +48,10 @@ export class LoginComponent {
     let login = new LoginRequest();
     login.correo = this.loginForm.get('email')?.value;
     login.password = this.loginForm.get('password')?.value;
-
+    console.log('login', login);
     this.loginService.iniciarSesion(login).subscribe({
       next: (data) => {
         console.log(data);
-
         localStorage.setItem('usuario', '2');
         localStorage.setItem(
           'nombreUsuario',
@@ -63,15 +62,22 @@ export class LoginComponent {
       },
       error: (error) => {
         console.error('Error al iniciar sesión:', error);
-
         const mensaje =
           error.error?.message || 'Correo o contraseña incorrectos';
-
         // Aquí puedes mostrar un mensaje en pantalla
         console.log(mensaje);
         this.notificacionService.mostrarMensaje(mensaje);
       },
     });
+  }
+
+  crear_clave() {
+    this.router.navigate(['crear-clave']);
+    // this.router.navigate(['escritorio', 'votaciones']);
+  }
+
+  reseteo_clave() {
+    this.router.navigate(['resetear-clave']);
   }
 
   regresar() {

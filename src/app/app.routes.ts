@@ -9,10 +9,12 @@ import { DetalleCursoComponent } from './componentes/detalle-curso/detalle-curso
 import { CapacitacionesComponent } from './componentes/capacitaciones/capacitaciones.component';
 import { DetalleCapacitacionComponent } from './componentes/detalle-capacitacion/detalle-capacitacion.component';
 import { InvitadoComponent } from './componentes/invitado/invitado.component';
+import { CrearClaveComponent } from './componentes/crear-clave/crear-clave.component';
 
 export const routes: Routes = [
   { path: '', component: InicioComponent },
   { path: 'login', component: LoginComponent },
+  { path: 'crear-clave', component: CrearClaveComponent },
   {
     path: 'escritorio',
     component: EscritorioComponent,

@@ -1,0 +1,520 @@
+
+<!--
+<div class="body">
+
+
+
+    <div class="contenedor-imagen">
+        
+        <img  style="height: 60px;margin: 12px;"  src="/imagenes/iconotransparente.png">
+        <div style="flex-grow: 1;"></div>       
+    </div>
+    <div style="display: flex;width: 100%;">
+    
+        <div id="regresar" (click)="regresar()" >< regresar</div>
+    </div>
+    <div style="flex: 1;display: grid;place-content: center;">
+    
+        <div *ngIf="paso1==1">
+        <form  [formGroup]="form" >
+            <div class="mat-elevation-z0" style="padding: 28px; width: 380px;border-radius: 12px;display: flex;flex-direction: column;">
+               
+                 
+                <div style="color: #00467D;font-size: 18px;font-weight: 600;text-align: center;">Vamos a crear tu clave Web</div>
+                <div style="height: 15px;"></div> 
+                <strong style="padding: 12px;font-weight: 400; text-align: center;color: rgb(193, 193, 193);">Por favor ingresa tus datos</strong>
+                <div style="height: 12px;"></div>
+                <div style="display: flex;">
+                <div class="dense-2" style="width: 25%;">
+                  <mat-form-field appearance="outline" style="width: 100%;font-size: 12px;">                     
+                          <mat-select    style="font-size: 13px;font-weight: 600;" formControlName="documento"  >               
+                            <mat-option style="font-size: 13px;font-weight: 600;"  *ngFor="let option of arreglo_docuemntos" [value]="option">
+                              {{option}}
+                            </mat-option>                        
+                          </mat-select>
+                        </mat-form-field>
+                   </div>                                
+                    <div class="dense-2" style="width: 75%;">
+                    <mat-form-field style="width: 100%;" appearance="outline"   >
+                      <mat-label>Número de documento</mat-label>
+                      <input type="text" formControlName="nrodocumento" matInput autocomplete="off" >                   
+                      <mat-error *ngIf="form.get('nrodocumento')?.hasError('required') && form.get('nrodocumento')?.touched" style="font-size: 11px;">
+                        campo requerido.
+                      </mat-error>
+                      <mat-error *ngIf="form.get('nrodocumento')?.hasError('pattern') && form.get('nrodocumento')?.touched" style="font-size: 11px;">
+                        Debe ser un número  (8 dígitos).
+                      </mat-error>                    
+                    </mat-form-field>
+                  </div>
+                </div>            
+              <div class="dense-2" style="width: 100%;">
+                <mat-form-field style="width: 100%;"  appearance="outline" >
+                  <mat-label>Correo institucional</mat-label>
+                  <input type="text"  appFormatCardNumber  formControlName="email" matInput autocomplete="off"  >               
+                  <i matSuffix class="bi bi-envelope-at" style="padding: 10px;font-size: 20px; color: rgb(184, 184, 184);"></i>
+             
+                  <mat-error *ngIf="form.get('email')?.hasError('required') && form.get('email')?.touched" style="font-size: 11px;">
+                    campo requerido.
+                  </mat-error>
+                  <mat-error *ngIf="form.get('email')?.hasError('pattern') && form.get('email')?.touched" style="font-size: 11px;">
+                    Debe ser un correo (ejemplo&#64;hotmail.com)
+                  </mat-error>
+               
+                </mat-form-field>
+              </div>
+            
+           
+       
+                <div style="height: 10px;"></div>
+                <button type="submit"  (click)="continuar()" [disabled]="!form.valid" style="color: white;"  mat-raised-button color="primary" >Continuar</button>
+              </div>
+        </form> 
+        </div>
+    
+         <div *ngIf="paso2==1" style="max-width: 380px;">
+            <form  [formGroup]="form2" >
+          
+            <div class="container">
+             <div style="color: rgb(3, 129, 232);text-align: center; padding: 0px;">Método de envio</div>
+             <br>
+             <div>Se seleccionó su correo. por el cual se te enviará un codigo unico para la creación de tu clave digital</div>
+             <br>
+             <mat-radio-group formControlName="opcion" aria-label="Select an option" style="display: flex; flex-direction: column; color: #2471a3;">
+                <mat-radio-button value="1">{{obfuscateEmail(correo)}}</mat-radio-button>
+                
+              </mat-radio-group>
+              <br>
+              
+              <div  style="display: flex; justify-content: center; align-items: center;">
+                <button style="color: white;width: 100%;"  mat-raised-button color="warn" (click)="enviar_codigo()" type="button">Enviar código</button>
+              </div> 
+             
+              
+            </div>
+        </form> 
+            
+    
+         </div>
+       
+         <div *ngIf="paso3==1">
+               
+            <form  [formGroup]="form3" >
+                
+            <div class="mat-elevation-z0" style="padding: 28px; width: 380px;border-radius: 12px;display: flex;flex-direction: column;">
+                <div style="color: #00467D;font-size: 18px;font-weight: 500;text-align: center;"></div>   
+                 <div style="font-weight: 600; color: #00467D;text-align: center; font-size: 18px;padding: 8px;">Crea tu Contraseña</div>
+                <br>
+                 <div  style="width:100%;">
+                    <div style="display: flex;flex-direction: column;">
+                        <mat-form-field style="width: 100%;" appearance="outline" >
+                            <mat-label>Contraseña</mat-label>               
+                            <input #passwordInput style="cursor:default;"  type="password" formControlName="password" matInput  autocomplete="off"  >
+                            <i matSuffix class="bi bi-lock" style="padding: 10px;font-size: 20px;color: rgb(184, 184, 184);"></i>
+           
+                            <mat-error *ngIf="form3.get('password')?.hasError('required') && form3.get('password')?.touched" style="font-size: 11px;">
+                                campo requerido.
+                              </mat-error>
+                            <mat-error *ngIf="form3.get('password')?.hasError('pattern') && form3.get('password')?.touched" style="font-size: 11px;">
+                                longitud minima de (6 caracteres).
+                            </mat-error>
+                        
+                        </mat-form-field>
+                     
+               
+                  
+                    <div style="font-weight: 600; color: #00467D;text-align: center; font-size: 16px;padding: 8px;">Ingresa el codigo de verificación</div>     
+                    <div class="container" style="padding: 20px;">
+                        <div class="row" style="gap: 15px; justify-content: center;">
+                            <input
+                            autocomplete="off"
+                            class="col styled-input"
+                            
+                            type="tel"
+                            inputmode="numeric"
+                           
+                            maxlength="1"
+                            formControlName="digito1"
+                            [id]="'input1'"
+                            appAutoFocus
+                            [nextInput]="'input2'"
+                            
+                          />
+                          <input
+                            autocomplete="off"
+                            class="col styled-input"
+                            formControlName="digito2"                            
+                           type="tel"
+                            inputmode="numeric"
+                            maxlength="1"
+                            [id]="'input2'"
+                            appAutoFocus
+                            [nextInput]="'input3'"
+                            
+                          />
+                          <input
+                            class="col styled-input"
+                            formControlName="digito3"
+                            autocomplete="off"
+                           type="tel"
+                            inputmode="numeric"
+                            maxlength="1"
+                            [id]="'input3'"
+                            appAutoFocus
+                            [nextInput]="'input4'"
+                            
+                          />
+                          <input
+                            formControlName="digito4"
+                            autocomplete="off"
+                            class="col styled-input"
+                           type="tel"
+                            inputmode="numeric"
+                            maxlength="1"
+                            [id]="'input4'"
+                            appAutoFocus
+                            [nextInput]="'input5'"
+                            
+                          />
+                          <input
+                            class="col styled-input"
+                            autocomplete="off"
+                            formControlName="digito5"
+                           type="tel"
+                            inputmode="numeric"
+                            maxlength="1"
+                            [id]="'input5'"
+                            appAutoFocus        
+                            [nextInput]="'input6'"
+                            
+                          />
+                          <input
+                          class="col styled-input"
+                          formControlName="digito6"
+                          autocomplete="off"
+                          type="tel"
+                            inputmode="numeric"
+                          maxlength="1"
+                          [id]="'input6'"
+                          appAutoFocus
+                          [nextInput]="null"
+                         
+                        />
+                        </div>
+                    </div>
+                    </div>
+                    <div style="display: flex;background-color:#e6f8fac6;">
+                        <div style="display: grid;place-content: center;padding: 0px 0px 0px 12px;"> 
+                        <i class="bi bi-info-circle"></i>
+                        </div>
+                        <div style="padding: 8px;border-radius: 8px;font-size: 12px;margin: 10px;">
+                          Revisa tu correo ahi se te envió un codigo de verificación.    </div>
+                    </div>
+                <div style="height: 25px;"></div>
+                <button style="color: white;width: 100%;"  mat-raised-button color="warn" (click)="continuar2()" [disabled]="!form3.valid"  >Confirmar</button>
+
+                <button style="width: 100%;margin-top: 8px;"  mat-raised-button  (click)="solicitarCodigo()"   >regresar</button>
+               
+            </div>
+            </div>      
+            </form> 
+
+          </div> 
+            </div>
+    <div class="mat-elevation-z1" style="border: 1px solid rgb(240, 240, 240);width: 100%;"></div>
+      <div style="display: flex;justify-content: center;">
+        <div class="icono-gris">
+            <img  style="height: 60px;margin: 12px;"  src="/imagenes/logogris.png">
+        </div>
+        <div class="texto-pie">
+            © 2026  Cooperativa León XIII   |  Todos los derechos reservados
+        </div>
+        <div class="texto-pie2">
+          <div style="height: 8px;"></div>
+          <div style="display: flex;flex-direction: column;justify-content: center;font-size: 14px;">
+            <span> © 2026  Cooperativa León XIII  </span>
+            <span>Todos los derechos reservados</span>
+
+          </div>
+        </div>    
+      </div>
+    </div>
+  -->
+
+ 
+<!-- =====================================
+     ENCABEZADO
+===================================== -->
+
+<header class="encabezado-login">
+  <div class="encabezado-contenido">
+
+    <div class="encabezado-logo">
+      <img
+        id="image"
+        src="./imagenes/logoLeon.png"
+        alt="Logo León XIII"
+        class="logoImagen">
+
+      <div class="separador-logo"></div>
+
+      <h2 class="texto_fino">Aula Virtual</h2>
+    </div>
+
+    <div class="espaciador"></div>
+  </div>
+</header>
+
+<div class="linea-separadora"></div>
+
+<!-- =====================================
+     CONTENIDO PRINCIPAL
+===================================== -->
+<main class="contenedor-login">
+
+  <div class="login-contenido">
+    <!-- REGRESAR -->
+    <div class="regresar" (click)="regresar()">
+      <i class="bi bi-chevron-left"></i>
+      <span> Regresar </span>
+    </div>
+
+
+   <div style="display: flex;flex-direction: column; font-size: 12px;justify-content: center;align-items: center;justify-content: center; "></div>
+    <!-- TARJETA PRINCIPAL -->
+    <div class="tarjeta-login">
+
+      <!-- =================================
+           PASO 1: DATOS DEL USUARIO
+      ================================== -->
+
+      <div *ngIf="paso1 == 1">
+        <form [formGroup]="form">
+          <div class="formulario-paso">
+            <h3 class="titulo-login">
+              Vamos a crear tu clave Web
+            </h3>
+            <p class="subtitulo-login">
+              Por favor ingresa tus datos
+            </p>
+            <!-- DOCUMENTO -->
+            <div class="fila-documento">
+              <div class="tipo-documento">
+                <mat-form-field appearance="outline">
+                  <mat-select formControlName="documento">
+                    <mat-option
+                      *ngFor="let option of arreglo_docuemntos"
+                      [value]="option">
+                      {{ option }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+              <div class="numero-documento">
+                <mat-form-field appearance="outline">
+                  <mat-label>Número de documento</mat-label>
+                  <input
+                    type="text"
+                    formControlName="nrodocumento"
+                    matInput
+                    autocomplete="off">
+                  <mat-error
+                    *ngIf="form.get('nrodocumento')?.hasError('required')
+                    && form.get('nrodocumento')?.touched">
+                    Campo requerido.
+                  </mat-error>
+                  <mat-error
+                    *ngIf="form.get('nrodocumento')?.hasError('pattern')
+                    && form.get('nrodocumento')?.touched">
+                    Debe ser un número (8 dígitos).
+                  </mat-error>
+                </mat-form-field>
+              </div>
+            </div>
+
+            <!-- CORREO -->
+            <div class="campo-login">
+              <mat-form-field appearance="outline">
+                <mat-label>Correo institucional</mat-label>
+                <input
+                  type="text"
+                  appFormatCardNumber
+                  formControlName="email"
+                  matInput
+                  autocomplete="off">
+                <i matSuffix class="bi bi-envelope-at icono-campo"></i>
+                <mat-error *ngIf="form.get('email')?.hasError('required') && form.get('email')?.touched">
+                  Campo requerido.
+                </mat-error>
+                <mat-error *ngIf="form.get('email')?.hasError('pattern') && form.get('email')?.touched"> 
+                  Debe ser un correo válido.
+                </mat-error>
+              </mat-form-field>
+            </div>
+            <!-- BOTÓN -->
+            <button
+              type="button"
+              mat-raised-button
+              color="primary"
+              class="boton-iniciar"
+              (click)="continuar()"
+              [disabled]="!form.valid">
+              Continuar
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- =================================
+           PASO 2: MÉTODO DE ENVÍO
+      ================================== -->
+
+      <div *ngIf="paso2 == 1">
+        <form [formGroup]="form2">
+          <div class="formulario-paso">
+            <h3 class="titulo-login">
+              Método de envío
+            </h3>
+            <p class="descripcion-envio">
+              Se seleccionó su correo, por el cual se te
+              enviará un código único para la creación
+              de tu clave digital.
+            </p>
+            <div class="opcion-correo">
+              <mat-radio-group
+                formControlName="opcion"
+                aria-label="Seleccionar método de envío">
+                <mat-radio-button value="1">
+                  {{ obfuscateEmail(correo) }}
+                </mat-radio-button>
+              </mat-radio-group>
+            </div>
+            <button
+              type="button"
+              mat-raised-button
+              color="warn"
+              class="boton-iniciar boton-enviar"
+              (click)="enviar_codigo()">
+              <i class="bi bi-envelope-check"></i>
+              Enviar código
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- =================================
+           PASO 3: CREAR CONTRASEÑA
+      ================================== -->
+
+      <div *ngIf="paso3 == 1">
+        <form [formGroup]="form3">
+          <div class="formulario-paso">
+            <h3 class="titulo-login">
+              Crea tu contraseña
+            </h3>
+            <!-- CONTRASEÑA -->
+            <div class="campo-login">
+              <mat-form-field appearance="outline">
+                <mat-label>Contraseña</mat-label>
+                <input #passwordInput type="password" formControlName="password" matInput autocomplete="off">
+                <i matSuffix class="bi bi-lock icono-campo"> </i>
+                <mat-error *ngIf="form3.get('password')?.hasError('required') && form3.get('password')?.touched">
+                  Campo requerido.
+                </mat-error>
+                <mat-error *ngIf="form3.get('password')?.hasError('pattern') && form3.get('password')?.touched">
+                  Longitud mínima de 6 caracteres.
+                </mat-error>
+              </mat-form-field>
+            </div>
+            <!-- CÓDIGO DE VERIFICACIÓN -->
+            <div class="titulo-codigo">
+              Ingresa el código de verificación
+            </div>
+            <div class="codigo-contenedor">
+              <input
+                autocomplete="off"
+                class="styled-input"
+                type="tel"
+                inputmode="numeric"
+                maxlength="1"
+                formControlName="digito1"
+                [id]="'input1'"
+                appAutoFocus
+                [nextInput]="'input2'">
+              <input
+                autocomplete="off"
+                class="styled-input"
+                type="tel"
+                inputmode="numeric"
+                maxlength="1"
+                formControlName="digito2"
+                [id]="'input2'"
+                appAutoFocus
+                [nextInput]="'input3'">
+              <input
+                autocomplete="off"
+                class="styled-input"
+                type="tel"
+                inputmode="numeric"
+                maxlength="1"
+                formControlName="digito3"
+                [id]="'input3'"
+                appAutoFocus
+                [nextInput]="'input4'">
+              <input
+                autocomplete="off"
+                class="styled-input"
+                type="tel"
+                inputmode="numeric"
+                maxlength="1"
+                formControlName="digito4"
+                [id]="'input4'"
+                appAutoFocus
+                [nextInput]="'input5'">
+              <input
+                autocomplete="off"
+                class="styled-input"
+                type="tel"
+                inputmode="numeric"
+                maxlength="1"
+                formControlName="digito5"
+                [id]="'input5'"
+                appAutoFocus
+                [nextInput]="'input6'">
+              <input
+                autocomplete="off"
+                class="styled-input"
+                type="tel"
+                inputmode="numeric"
+                maxlength="1"
+                formControlName="digito6"
+                [id]="'input6'"
+                appAutoFocus
+                [nextInput]="null">
+            </div>
+            <!-- MENSAJE INFORMATIVO -->
+            <div class="mensaje-informativo">
+              <i class="bi bi-info-circle"></i>
+              <span>
+                Revisa tu correo, ahí se te envió un
+                código de verificación.
+              </span>
+            </div>
+            <!-- BOTONES -->
+            <div class="acciones-formulario">
+              <button type="button" mat-raised-button color="warn" class="boton-iniciar" (click)="continuar2()" [disabled]="!form3.valid">
+                Confirmar
+              </button>
+              <button type="button" mat-raised-button class="boton-regresar" (click)="solicitarCodigo()">
+                Regresar
+              </button>
+            </div>
+          </div>
+        </form>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</main>

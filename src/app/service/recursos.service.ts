@@ -8,7 +8,7 @@ import { Observable } from 'rxjs';
 })
 export class RecursosService {
   private http = inject(HttpClient);
-  private url = `${environment.baseUrl}/archivo`;
+  private url = `${environment.baseUrl2}/archivo`;
 
   constructor() {}
 

@@ -71,7 +71,7 @@
             </div>           
         </div>
     -->
-
+    
     <div style="height: 20px;"></div>
      <div class="container" >
 
@@ -166,8 +166,6 @@
                           <div class="icon_no" >
                             {{element.alternativas?.length}}
                           </div>
-
-
                   </div>   
             </td>
              </ng-container>
@@ -178,7 +176,7 @@
                   <i class="bi bi-three-dots-vertical"></i>
                 </button>
                 <mat-menu #menu="matMenu">
-                  <button mat-menu-item  >
+                  <button mat-menu-item (click)="eliminarLeccion(listaLeccionesAux.indexOf(element))" >
                     <div class="flex-middle" >
                       <i class="bi bi-trash size-color" style="color :red"></i>              
                       <span class="margin-left" >Eliminar</span>
@@ -208,16 +206,16 @@
      <div style="display: flex;flex-direction: column; flex:none; font-size: 12px; font-weight: 200; "></div>
      <div style="height: 30px;"></div>
      <div style="display: flex;justify-content: center;">
-        <button mat-raised-button color="warn"  type="button" style="width: 100%;max-width: 400px;" (click)="guardarCapacitacion()"  [disabled]="form.invalid" >Guardar</button>
-     </div>    
+        <button mat-raised-button color="warn"  type="button" style="width: 100%;max-width: 300px;margin-inline: 4px;" (click)="guardarCapacitacion()"  [disabled]="form.invalid" >Guardar</button>
+         <button mat-raised-button   type="button" style="width: 100%;max-width: 300px;margin-inline: 4px;" (click)="cancelar()"   >Cancelar</button>     
+      </div>    
      <div style="display: flex; justify-content: center;; "></div>
       <div style="height: 30px;"> 
-    
-
      </div>
      </div>
-       
-  </form>  
+        <div style="display: flex; flex-direction: column;"></div>
+         </form>  
   </div>
   </div>
 </div>
+<div style="height: 200px;font-size: 12px; width: 30px;  "></div>

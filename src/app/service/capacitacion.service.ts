@@ -8,8 +8,8 @@ import { Observable } from 'rxjs';
 })
 export class CapacitacionService {
   private http = inject(HttpClient);
-  //private url = `${environment.baseUrl} capacitaciones`;
-  private url = `${environment.baseUrl}aula/capacitaciones`;
+  private url = `${environment.baseUrl2}/capacitaciones`;
+  //private url = `${environment.baseUrl}aula/capacitaciones`;
 
   constructor() {}
 
