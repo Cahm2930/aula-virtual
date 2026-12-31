@@ -229,6 +229,35 @@ export class CapacitacionesComponent {
     });
   }
 
+  descargar(pdf: any): void {
+    this.recursoService.obtenerPdf(pdf.recursoDigitalId).subscribe({
+      next: (data: Blob) => {
+        if (!data || data.size === 0) {
+          console.error('El archivo PDF está vacío');
+          return;
+        }
+
+        const archivoPdf = new Blob([data], {
+          type: 'application/pdf',
+        });
+
+        const url = URL.createObjectURL(archivoPdf);
+
+        const enlace = document.createElement('a');
+        enlace.href = url;
+        enlace.download = pdf.nombre || 'documento.pdf';
+
+        document.body.appendChild(enlace);
+        enlace.click();
+
+        document.body.removeChild(enlace);
+        URL.revokeObjectURL(url);
+      },
+      error: (error) => {
+        console.error('Error al descargar el PDF:', error);
+      },
+    });
+  }
   house() {
     this.router.navigate(['escritorio', 'invitado']);
   }
