@@ -1,0 +1,386 @@
+
+/* =========================================
+   CONFIGURACIÓN GENERAL RESPONSIVE
+========================================= */
+
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.prueba {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 8px;
+  overflow-x: hidden;
+}
+
+/* =========================================
+   CONTENEDORES PRINCIPALES
+========================================= */
+
+.contenedor {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: auto;
+  min-height: 0;
+  margin: 8px 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: white;
+}
+
+.contenedor_hijo {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: auto;
+  min-width: 0;
+  background: white;
+  border-radius: 8px;
+}
+
+.contenido-tab {
+  width: 100%;
+  min-width: 0;
+}
+
+.linea-tab {
+  width: 100%;
+  height: 1px;
+  background-color: rgb(212, 212, 212);
+}
+
+/* =========================================
+   PESTAÑAS ANGULAR MATERIAL
+========================================= */
+
+mat-tab-group {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+::ng-deep .mat-mdc-tab-label-container {
+  max-width: 100%;
+}
+
+::ng-deep .mat-mdc-tab {
+  min-width: 110px !important;
+}
+
+/* =========================================
+   BARRA DE BÚSQUEDA Y BOTONES
+========================================= */
+
+.form-toolbar {
+  display: block;
+  width: 100%;
+  height: auto !important;
+  min-width: 0;
+  margin: 0;
+}
+
+.contenedor_subhijo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  padding: 8px 12px;
+  margin-top: 5px;
+}
+
+.contenedor_buscar {
+  flex: 1 1 250px;
+  width: auto;
+  min-width: 0;
+  height: auto;
+  margin: 0;
+}
+
+.mat-form {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+}
+
+.toolbar-spacer {
+  flex: 1 1 auto;
+}
+
+.toolbar-acciones {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.boton {
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.boton_req {
+  margin: 0;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.espacio,
+.espacio_req {
+  display: none;
+}
+
+/* =========================================
+   TABLAS
+========================================= */
+
+.tabla-contenedor {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: 410px;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tableResponsive {
+  width: 100%;
+  min-width: 850px;
+  height: auto;
+  border-collapse: collapse;
+}
+
+.tableResponsive th,
+.tableResponsive td {
+  padding: 8px;
+  vertical-align: middle;
+}
+
+.tableResponsive th {
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.tableResponsive td {
+  font-size: 13px;
+}
+
+.contorno {
+  padding: 4px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.container_fecha {
+  display: flex;
+  flex-direction: column;
+  width: auto;
+  min-width: 90px;
+}
+
+.acciones {
+  text-align: center;
+  min-width: 60px;
+}
+
+/* =========================================
+   ESTADOS
+========================================= */
+
+.pendiente,
+.observacion,
+.rechazado,
+.estadoActivo {
+  max-width: 100px;
+  width: 100%;
+  text-align: center;
+  padding: 6px;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   PAGINADOR
+========================================= */
+
+.mat-paginador {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  border-radius: 0 0 5px 5px;
+}
+
+/* =========================================
+   SPINNER
+========================================= */
+
+.contenedor_spinner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.6);
+  z-index: 2;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media screen and (max-width: 992px) {
+
+  .prueba {
+    padding: 6px;
+  }
+
+  .contenedor {
+    margin: 5px 0;
+  }
+
+  .contenedor_subhijo {
+    gap: 8px;
+  }
+
+  .contenedor_buscar {
+    flex: 1 1 220px;
+  }
+
+  .toolbar-acciones {
+    gap: 6px;
+  }
+
+  .tabla-contenedor {
+    height: 400px;
+  }
+
+}
+
+/* =========================================
+   CELULARES
+========================================= */
+
+@media screen and (max-width: 576px) {
+
+  .prueba {
+    padding: 4px;
+  }
+
+  .contenedor {
+    margin: 4px 0;
+    border-radius: 6px;
+  }
+
+  .contenedor_subhijo {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .contenedor_buscar {
+    width: 100%;
+    flex: 1 1 auto;
+    margin: 0;
+  }
+
+  .mat-form {
+    width: 100%;
+    margin: 0;
+  }
+
+  .toolbar-spacer {
+    display: none;
+  }
+
+  .toolbar-acciones {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .boton {
+    margin: 0;
+  }
+
+  .boton_req {
+    flex: 1 1 auto;
+    min-width: 140px;
+    margin: 0;
+    font-size: 12px;
+  }
+
+  .tabla-contenedor {
+    height: 380px;
+    overflow-x: auto;
+    overflow-y: auto;
+  }
+
+  .tableResponsive {
+    min-width: 850px;
+  }
+
+  .mat-paginador {
+    font-size: 12px;
+  }
+
+  .contenedor_spinner {
+    width: 100%;
+  }
+
+}
+
+/* =========================================
+   CELULARES PEQUEÑOS
+========================================= */
+
+@media screen and (max-width: 380px) {
+
+  .toolbar-acciones {
+    justify-content: space-between;
+  }
+
+  .boton_req {
+    width: 100%;
+    flex: 1 1 100%;
+  }
+
+  .tableResponsive {
+    min-width: 820px;
+  }
+
+  .tabla-contenedor {
+    height: 350px;
+  }
+
+  .tabla-contenedor{
+
+   width: 100px;
+   height: 20px;
+   font-weight: 200;
+   
+  }
+   
+  
+}
