@@ -12,18 +12,19 @@
         <!-- Cabecera -->
         <div class="cabecera-capacitaciones">
 
-          <div class="titulo-capacitaciones">
+          <div class="titulo-capacitaciones"
+          
+          ><div style="display: flex;">
             <div class="LeonHeadBold titulo-principal">
               Capacitaciones
-            </div>
-               
+            </div><div style="flex: 1;"></div>
+            <div (click)="house()" style="color: blue;">Inicio</div>
+          </div>           
             <div class="subtitulo-capacitaciones">
               Explora y continúa tu aprendizaje
             </div>
           </div>
-
           <div class="espaciador"></div>
-
           <!-- Buscador -->
           <form [formGroup]="form" class="form-buscador">
 
@@ -36,14 +37,11 @@
               <input
                 formControlName="buscar"
                 matInput
-                autocomplete="off">
-
+                autocomplete="off"                
+                >
             </mat-form-field>
-
           </form>
-
         </div>
-
         <div class="separador"></div>
 
         <!-- Listado de cursos -->

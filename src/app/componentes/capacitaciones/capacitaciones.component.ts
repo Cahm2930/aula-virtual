@@ -10,6 +10,7 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { CursoService } from '../../service/curso.service';
 import { CapacitacionService } from '../../service/capacitacion.service';
 import { RecursosService } from '../../service/recursos.service';
+import { Router } from '@angular/router';
 
 export interface Curso {
   id: any;
@@ -152,15 +153,14 @@ export class CapacitacionesComponent {
   form!: FormGroup;
   videoModal = false;
   videoUrl!: SafeResourceUrl;
-  
 
   constructor(
     private recursoService: RecursosService,
     private sanitizer: DomSanitizer,
     private fb: FormBuilder,
     private capacitacionService: CapacitacionService,
-             ) 
-  {
+    private router: Router,
+  ) {
     this.form = this.fb.group({
       buscar: [''],
       buscarMenu: [],
@@ -182,15 +182,13 @@ export class CapacitacionesComponent {
         };
         this.cursos.push(curso);
       });
-      
+
       this.totalCursos = this.cursos.length;
       this.totalPaginas = Math.ceil(this.totalCursos / this.registrosPorPagina);
-     
     });
   }
 
   mostrar_pdf(pdf: any): void {
-
     const ventana = window.open('about:blank', '_blank');
 
     if (!ventana) {
@@ -208,31 +206,31 @@ export class CapacitacionesComponent {
       `);
 
     this.recursoService.obtenerPdf(pdf.recursoDigitalId).subscribe({
-      next: (data: Blob) => 
-      {
-        if (!data || data.size === 0) 
-        {
+      next: (data: Blob) => {
+        if (!data || data.size === 0) {
           ventana.close();
           console.error('El archivo PDF está vacío');
           return;
         }
 
         // Asegurar el tipo MIME del documento
-          const archivoPdf = new Blob([data], {
-          type: 'application/pdf',        
+        const archivoPdf = new Blob([data], {
+          type: 'application/pdf',
         });
 
         const url = URL.createObjectURL(archivoPdf);
         // Cargar el PDF en la ventana que ya se abrió
-        ventana.location.href = url;  
-
+        ventana.location.href = url;
       },
-      error: (error) => 
-        {       
-          ventana.close();
-          console.error('Error al abrir el PDF:', error);
-        },
+      error: (error) => {
+        ventana.close();
+        console.error('Error al abrir el PDF:', error);
+      },
     });
+  }
+
+  house() {
+    this.router.navigate(['escritorio', 'invitado']);
   }
 
   /*

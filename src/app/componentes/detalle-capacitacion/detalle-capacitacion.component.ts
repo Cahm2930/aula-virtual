@@ -86,7 +86,6 @@ export class DetalleCapacitacionComponent {
   listaLeccionesAux: Leccion[] = [];
   capacitacionDTO: any | null = null;
   modo: string = '';
-
   leccionesEliminadas: number[] = [];
 
   constructor(
@@ -111,14 +110,13 @@ export class DetalleCapacitacionComponent {
 
     if (this.capacitacionDTO != null) {
       console.log('imprimiendo', this.capacitacionDTO);
-
+      console.log();
       this.form
         .get('nombreCapacitacion')
         ?.setValue(this.capacitacionDTO.titulo);
       this.form
         .get('descripcionCapacitacion')
         ?.setValue(this.capacitacionDTO.descripcion);
-
       this.listaLeccionesAux = this.capacitacionDTO.lecciones.map(
         (item: any): Leccion => {
           return {
@@ -131,7 +129,6 @@ export class DetalleCapacitacionComponent {
                 correcta: false,
                 recursoDigitalId: recurso.recursoDigitalId,
               })),
-
             documentos: item.recursos
               .filter((recurso: any) => recurso.tipoRecurso === 'PDF')
               .map((recurso: any) => ({

@@ -88,7 +88,7 @@ export class EscritorioComponent {
   form!: FormGroup;
   tipoCambio: any;
   data: any;
-  user = 'Usuario';
+  user = 'Invitado';
   correo = 'carlitos29_30@hotmail.com';
   TypeRoles: any;
   changeRole: any;
